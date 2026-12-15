@@ -27,10 +27,10 @@ function hero(){
   g.set('#hlogo',{opacity:0,scale:.9,filter:'blur(14px)'});
   g.set('.c',{opacity:0,y:12});g.set('.gs',{xPercent:-50,opacity:0,scaleX:.2});
   g.set('.cl',{clipPath:'inset(0 100% 0 0)'});
-  const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:m?'+=700%':'+=1100%',pin:'.pin',scrub:.6,invalidateOnRefresh:true}});
+  const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:m?'+=900%':'+=1500%',pin:'.pin',scrub:1.2,invalidateOnRefresh:true}});
   const cap=(i,t)=>tl.to(`.c:nth-child(${i})`,{opacity:1,y:0,duration:.4},t).to(`.c:nth-child(${i})`,{opacity:0,y:-12,duration:.4},t+1.4);
   // 01 IDEA
-  tl.to(o,{opacity:1,scale:1,duration:1},0).to('.hint',{opacity:0,duration:.4},0);cap(1,.6);
+  tl.to(o,{opacity:1,scale:1,duration:1},0).to('.hint',{opacity:0,duration:.4},0).to('.bulb',{opacity:1,duration:.8},.4).to('.bulb',{opacity:0,duration:.5},2.8);cap(1,.6);
   tl.to(o,{x:-120*k,rotation:90,rotationY:30,scale:1.25,duration:1.2},.8).to(o,{x:0,rotation:0,rotationY:0,scale:1,duration:1},2);
   // 02 VS CODE
   tl.to(o,{width:W,height:H,borderRadius:10,duration:1.2},3.1).to('.ed',{opacity:1,duration:.5},3.6)
@@ -43,14 +43,14 @@ function hero(){
     .from('.dash b',{scale:.6,opacity:0,stagger:.1,duration:.4},8.7);cap(4,8.6);
   // 05 FALL + SPLASH (liquid: goo filter merges drops and puddle)
   tl.to('.dash',{opacity:0,duration:.4},10.4)
-    .to(o,{y:'32vh',width:90*k,height:90*k,borderRadius:45*k,scaleY:1.3,ease:'power2.in',duration:1},10.4)
+    .to(o,{y:'32vh',width:96*k,height:96*k,borderRadius:24*k,rotation:12,scaleY:1.12,ease:'power2.in',duration:1},10.4).to('.app',{opacity:1,duration:.5},10.5)
     .to('.gs',{opacity:.7,scaleX:1,ease:'power2.in',duration:1},10.4)
     .to(o,{scaleY:.3,scaleX:1.5,duration:.15},11.4).to(o,{opacity:0,duration:.1},11.5)
     .to('.pd',{opacity:1,scaleX:1.7,scaleY:.14,duration:.3},11.4)
     .to('.dr',{opacity:1,duration:.05,stagger:.02},11.5)
     .to('.dr',{x:i=>(i-6.5)*sp,duration:1.2,stagger:.02},11.5)
-    .to('.dr',{y:i=>`${32-(12+(i*5%7)*4)}vh`,ease:'power2.out',duration:.6,stagger:.02},11.5)
-    .to('.dr',{y:'32vh',ease:'power2.in',duration:.6,stagger:.02},12.1)
+    .to('.dr',{y:i=>`${32-(12+(i*5%7)*4)}vh`,scaleY:i=>(.55+(i%4)*.22)*1.5,ease:'power2.out',duration:.6,stagger:.02},11.5)
+    .to('.dr',{y:'32vh',scaleY:i=>(.55+(i%4)*.22)*.85,ease:'power2.in',duration:.6,stagger:.02},12.1)
     .to('.gs',{opacity:0,duration:.5},12.4)
     .to('.dr',{x:0,scale:.7,ease:'power2.inOut',duration:.6,stagger:.015},13.1)
     .to('.pd',{scaleX:1.1,scaleY:1.1,ease:'power2.inOut',duration:.7},13.1)
@@ -58,7 +58,7 @@ function hero(){
   // 06 MARST
   tl.to('.goo',{opacity:0,duration:.5},14.9).to('#hlogo',{opacity:1,scale:1,filter:'blur(0px)',duration:.9},14.7)
     .to('#hlogo h2',{filter:'drop-shadow(0 0 28px rgba(167,139,250,.65))',duration:.9},15.6)
-    .to('#hlogo',{opacity:0,y:'-=60',duration:.8},17.4).to({},{duration:.4},18.2);
+    .to({},{duration:.5},16.5);
 }
 
 /* ---------- STATS ---------- */
@@ -199,8 +199,8 @@ function onScroll(){
     let cy='—';$$('.ev').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.6&&e.dataset.y)cy=e.dataset.y});
     $('#curYear').textContent=cy;
     const vh=innerHeight,cl=v=>Math.max(0,Math.min(1,v));
-    const ch=$('#chart svg');if(ch){const r=ch.getBoundingClientRect(),p=RM?1:cl((vh*.9-r.top)/(vh*.45));$('.ln',ch).style.strokeDashoffset=1-p;$$('.pt',ch).forEach((c,i,l)=>{c.style.opacity=p>(i+.5)/l.length*.95?1:0})}
-    const pl=$('#plot svg');if(pl){const r=pl.getBoundingClientRect(),p=RM?1:cl((vh*.9-r.top)/(vh*.5));
+    const ch=$('#chart svg');if(ch){const r=ch.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));$('.ln',ch).style.strokeDashoffset=1-p;$$('.pt',ch).forEach((c,i,l)=>{c.style.opacity=p>(i+.5)/l.length*.95?1:0})}
+    const pl=$('#plot svg');if(pl){const r=pl.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));
       $$('.ax2',pl).forEach(a=>{a.style.strokeDashoffset=1-cl(p/.2)});$$('[data-t]',pl).forEach(e=>{e.style.opacity=cl((p-e.dataset.t)/.12)});
       const c=$('.cir',pl);if(c){c.style.strokeDashoffset=1-cl((p-.72)/.28);c.style.fillOpacity=.12*cl((p-.95)/.05)}}
     const t=$('#tl');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--tp',cl((vh*.6-r.top)/r.height))}
