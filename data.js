@@ -206,21 +206,21 @@ window.MARST_DATA = {
     {
       "id": "marst",
       "name": "MARST",
-      "role": "총괄 기획자 겸 동아리장",
+      "role": "IEUM과 DuoMarst의 공동창업자 겸 총괄 기획자",
       "intro": "",
       "projects": []
     },
     {
       "id": "nex",
       "name": "NEX",
-      "role": "Marst의 핵심 파트너",
+      "role": "IEUM 공동창업자 겸 풀스택 개발자",
       "intro": "",
       "projects": []
     },
     {
       "id": "duo",
       "name": "DUO",
-      "role": "Marst의 도움자로 합류했던 구성원",
+      "role": "DuoMarst 공동창업자",
       "intro": "",
       "projects": []
     }
@@ -333,7 +333,7 @@ window.MARST_DATA = {
         "date": "2026년 7월경",
         "title": "IEUM 창설",
         "description": "",
-        "category": "group",
+        "category": "company",
         "people": [
           "Marst"
         ],
@@ -344,7 +344,7 @@ window.MARST_DATA = {
         "date": "2026년 7월",
         "title": "NEX가 Marst의 핵심 파트너로 합류",
         "description": "",
-        "category": "group",
+        "category": ["group", "company"],
         "people": [
           "NEX",
           "Marst"
