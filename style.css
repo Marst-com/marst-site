@@ -270,3 +270,18 @@ body.static .goo{display:none}
 ::selection{background:var(--p);color:var(--bg)}
 html{scrollbar-width:thin;scrollbar-color:#3a3d52 var(--bg)}
 body::before{background:radial-gradient(360px circle at var(--gx,50%) var(--gy,30%),rgba(125,211,252,.06),transparent 70%),radial-gradient(45vmax 45vmax at var(--x1) var(--y1),rgba(167,139,250,.13),transparent 70%),radial-gradient(40vmax 40vmax at var(--x2) var(--y2),rgba(125,211,252,.09),transparent 70%)}
+
+/* ===== BULB / APP / LIQUID / SPEED ===== */
+.logo{display:flex;align-items:center;gap:10px}.logo img{border-radius:6px}
+.bulb,.app{position:absolute;opacity:0}
+.bulb{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);filter:drop-shadow(0 0 10px #FFE066) drop-shadow(0 0 26px rgba(255,214,60,.7));animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px #FFE066) drop-shadow(0 0 40px rgba(255,214,60,.9))}}
+.app{inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#A78BFA,#7DD3FC)}
+.app b{font-family:var(--s);font-size:42px;color:var(--bg)}
+.app img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.dr{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 30%),linear-gradient(135deg,#A78BFA,#7DD3FC)}
+.pd{background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 35%),linear-gradient(135deg,#A78BFA,#7DD3FC)}
+#stats{padding-top:8vh}
+.q.in:hover{transform:none!important}
+.rv{transition:opacity 1.3s,transform 1.3s}
+.h .w>span{transition:transform 1.3s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.1s)}
