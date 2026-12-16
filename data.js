@@ -8,31 +8,42 @@ window.MARST_DATA = {
   "statistics": {
     "title": "아이디어가 결과물이 되는 수치",
     "unit": "%",
-    "isExample": true,
+    "isExample": false,
+    "metric": "소프트웨어 프로젝트 성공률 (기한·예산·요구 기능을 모두 충족한 프로젝트 비율)",
+    "source": "Standish Group CHAOS Report (1994–2012)",
+    "note": "'아이디어 → 결과물' 비율을 직접 잰 통계가 아니라 가장 가까운 공개 지표를 쓴 것입니다. 이 보고서의 방법론은 학계에서 비판도 받았습니다.",
     "data": [
       {
-        "label": "예시 1",
-        "value": 6
+        "label": "1994",
+        "value": 16
       },
       {
-        "label": "예시 2",
-        "value": 11
+        "label": "1996",
+        "value": 27
       },
       {
-        "label": "예시 3",
-        "value": 17
+        "label": "1998",
+        "value": 26
       },
       {
-        "label": "예시 4",
-        "value": 23
+        "label": "2000",
+        "value": 28
       },
       {
-        "label": "예시 5",
-        "value": 30
+        "label": "2004",
+        "value": 29
       },
       {
-        "label": "예시 6",
-        "value": 38
+        "label": "2006",
+        "value": 35
+      },
+      {
+        "label": "2010",
+        "value": 37
+      },
+      {
+        "label": "2012",
+        "value": 39
       }
     ]
   },
@@ -344,7 +355,10 @@ window.MARST_DATA = {
         "date": "2026년 7월",
         "title": "NEX가 Marst의 핵심 파트너로 합류",
         "description": "",
-        "category": ["group", "company"],
+        "category": [
+          "group",
+          "company"
+        ],
         "people": [
           "NEX",
           "Marst"
