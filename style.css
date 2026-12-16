@@ -368,3 +368,33 @@ html::before{opacity:.06;filter:blur(18px) saturate(1.3)}
 .ev[data-c=origin] .dot{border-color:#A78BFA}.ev[data-c=coding] .dot{border-color:#6EA8FF}.ev[data-c=company] .dot{border-color:#FFD43B}.ev[data-c=group] .dot{border-color:#4ADE80}
 .ev[data-c=origin] .evc>button{border-left:3px solid #A78BFA}.ev[data-c=coding] .evc>button{border-left:3px solid #6EA8FF}.ev[data-c=company] .evc>button{border-left:3px solid #FFD43B}.ev[data-c=group] .evc>button{border-left:3px solid #4ADE80}
 @media(max-width:860px){.sec[data-n]:before{top:2vh}.kpi{top:44px;left:64px}}
+
+/* ===== INTERACTION PLUS ===== */
+.orb{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border:1px solid rgba(110,168,255,.4);border-radius:50%;opacity:0;pointer-events:none;animation:spin 14s linear infinite}
+.orb:after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#6EA8FF;box-shadow:0 0 12px #6EA8FF}
+.orb.o2{width:360px;height:360px;margin:-180px 0 0 -180px;animation-duration:22s;animation-direction:reverse;border-color:rgba(167,139,250,.4)}.orb.o2:after{background:#A78BFA;box-shadow:0 0 12px #A78BFA}
+@keyframes spin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+.skipi{padding:8px 18px;border:1px solid var(--bd);border-radius:30px;font-size:.7rem;letter-spacing:.2em;color:var(--t);transition:.25s}
+.skipi:hover{border-color:var(--p);background:rgba(167,139,250,.12)}
+.pf{margin:0 0 1.5rem}.card[hidden]{display:none}
+dialog[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.mnav{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--bd)}
+.mnav button{width:42px;height:42px;border:1px solid var(--bd);border-radius:50%;transition:.25s}.mnav button:hover{border-color:var(--p);background:var(--bg3)}
+.mnav span{color:var(--t2);font-size:.8rem;letter-spacing:.2em}
+
+/* ===== ADAPTIVE QUALITY ===== */
+.card svg>*{animation:none}.card:hover svg>*{animation:fl 3s ease-in-out infinite}
+html[data-q=mid]::before{filter:none;opacity:.045}
+html[data-q=low]::before,html[data-q=low] body::after{display:none}
+html[data-q=low] .goo{filter:url(#goo2)}
+html[data-q=low] .bulb,html[data-q=low] .glow{animation:none}
+html[data-q=low] #nav.sc{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,8,22,.94)}
+html[data-q=low] .fbar{backdrop-filter:none;background:rgba(6,8,22,.95)}
+html[data-q=low] dialog::backdrop{backdrop-filter:none}
+html[data-q=low] .mq{-webkit-text-stroke-width:.6px}
+
+/* ===== SVG ICONS (no font glyph dependency) ===== */
+.ic{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;flex:none}
+.x .ic{width:16px;height:16px}
+.ld{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:5px;box-shadow:0 0 8px #4ade80}
+.fr b .ic{margin-right:2px;color:#8b949e}
