@@ -18,7 +18,7 @@ function hero(){
   const g=window.gsap;
   if(!g||!window.ScrollTrigger||RM){document.body.classList.add('static');return}
   g.registerPlugin(ScrollTrigger);
-  const m=innerWidth<720,k=m?.62:1,o='#obj',W=560*k,H=340*k,sp=m?18:36;
+  const m=innerWidth<720,k=m?.62:Math.min(1.6,Math.max(.85,Math.min(innerWidth/1280,innerHeight/760))),o='#obj',W=560*k,H=340*k,sp=m?18:36*k;
   document.documentElement.style.setProperty('--us',k);
   g.set(o,{xPercent:-50,yPercent:-50,opacity:0,scale:.6});
   g.set('.dr,.pd',{xPercent:-50,yPercent:-50,opacity:0,y:'32vh'});
@@ -26,21 +26,21 @@ function hero(){
   g.set('.pd',{scaleX:.4,scaleY:.1});
   g.set('#hlogo',{opacity:0,scale:.9,filter:'blur(14px)'});
   g.set('.c',{opacity:0,y:12});g.set('.gs',{xPercent:-50,opacity:0,scaleX:.2});
-  g.set('.cl',{clipPath:'inset(0 100% 0 0)'});
-  const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:m?'+=900%':'+=1500%',pin:'.pin',scrub:1.2,invalidateOnRefresh:true}});
+  g.set('.cl',{clipPath:'inset(0 100% 0 0)'});g.set('.bh',{xPercent:-50,yPercent:-50,opacity:0,scale:.6});
+  const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:m?'+=900%':'+=1500%',pin:'.pin',scrub:1.2,invalidateOnRefresh:true,onUpdate:s=>{const T=[0,.18,.35,.5,.61,.86];let i=0;T.forEach((t,j)=>{if(s.progress>=t)i=j});$$('.rail i').forEach((d,j)=>d.classList.toggle('on',j===i))}}});
   const cap=(i,t)=>tl.to(`.c:nth-child(${i})`,{opacity:1,y:0,duration:.4},t).to(`.c:nth-child(${i})`,{opacity:0,y:-12,duration:.4},t+1.4);
   // 01 IDEA
-  tl.to(o,{opacity:1,scale:1,duration:1},0).to('.hint',{opacity:0,duration:.4},0).to('.bulb',{opacity:1,duration:.8},.4).to('.bulb',{opacity:0,duration:.5},2.8);cap(1,.6);
+  tl.to(o,{opacity:1,scale:1,duration:1},0).to('.hint',{opacity:0,duration:.4},0).to('.bulb',{opacity:1,duration:.8},.4).to('.bulb',{opacity:0,duration:.5},2.8).to('.bh',{opacity:.9,scale:1.3,duration:1},.4).to('.bh',{opacity:0,scale:2,duration:.6},2.8);cap(1,.6);
   tl.to(o,{x:-120*k,rotation:90,rotationY:30,scale:1.25,duration:1.2},.8).to(o,{x:0,rotation:0,rotationY:0,scale:1,duration:1},2);
   // 02 VS CODE
   tl.to(o,{width:W,height:H,borderRadius:10,duration:1.2},3.1).to('.ed',{opacity:1,duration:.5},3.6)
-    .to('.cl',{clipPath:'inset(0 0% 0 0)',stagger:.22,duration:.35},3.9);cap(2,3.4);
+    .to('.cl',{clipPath:'inset(0 0% 0 0)',stagger:.15,duration:.35},3.9);cap(2,3.4);
   // 03 GITHUB
   tl.to('.ed',{opacity:0,duration:.5},6.2).to('.repo',{opacity:1,duration:.6},6.4)
-    .from('.repo .fr',{x:-24,opacity:0,stagger:.1,duration:.3},6.7);cap(3,6.4);
+    .fromTo('.repo .fr',{x:-24,opacity:0},{x:0,opacity:1,stagger:.1,duration:.3},6.7);cap(3,6.4);
   // 04 PRODUCT
   tl.to('.repo',{opacity:0,duration:.5},8.4).to('.dash',{opacity:1,duration:.5},8.6)
-    .from('.dash b',{scale:.6,opacity:0,stagger:.1,duration:.4},8.7);cap(4,8.6);
+    .fromTo('.dash b',{scale:.6,opacity:0},{scale:1,opacity:1,stagger:.1,duration:.4},8.7).fromTo('.dash u',{scaleY:0},{scaleY:1,stagger:.04,duration:.35},8.95);cap(4,8.6);
   // 05 FALL + SPLASH (liquid: goo filter merges drops and puddle)
   tl.to('.dash',{opacity:0,duration:.4},10.4)
     .to(o,{y:'32vh',width:96*k,height:96*k,borderRadius:24*k,rotation:12,scaleY:1.12,ease:'power2.in',duration:1},10.4).to('.app',{opacity:1,duration:.5},10.5)
@@ -76,10 +76,10 @@ function stats(s){
     grid+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-10}" y="${y+4}" text-anchor="end">${v}${esc(u)}</text>`}
   const xl=P.map(q=>`<text x="${q.x}" y="${H-18}" text-anchor="middle">${esc(q.p.label||'')}</text>`).join('');
   const dots=P.map((q,i)=>`<circle class="hit" cx="${q.x}" cy="${q.y}" r="18" tabindex="0" data-i="${i}" aria-label="${esc(q.p.label)} ${q.p.value}${esc(u)}"/><circle class="pt" cx="${q.x}" cy="${q.y}" r="6" style="transition-delay:${.4+i*.3}s"/>`).join('');
-  box.innerHTML=(s.isExample?'<span class="badge">EXAMPLE DATA · 예시 데이터 (실제 통계 아님)</span>':'')+
-   `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="시간에 따른 아이디어 구현 비율 꺾은선 그래프"><defs><linearGradient id="lg"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs>
+  box.innerHTML=(s.isExample?'<span class="badge">EXAMPLE DATA · 예시 데이터 (실제 통계 아님)</span>':'')+`<div class="kpi"><b data-v="${P[n-1].p.value}">0</b>${esc(u)}<small>${esc(P[n-1].p.label)}</small></div>`+
+   `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="시간에 따른 아이디어 구현 비율 꺾은선 그래프"><defs><linearGradient id="lg"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6EA8FF"/></linearGradient><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#6EA8FF" stop-opacity="0"/></linearGradient></defs>
    ${grid}${xl}<text x="${m.l}" y="12" fill="#A1A1AA">결과물로 구현된 비율 ↑</text><text x="${W-m.r}" y="${H-2}" text-anchor="end">시간 →</text>
-   <path class="ln" pathLength="1" d="${d}"/>${dots}</svg><div class="tip" role="tooltip"></div>`;
+   <path class="ar" d="${d}L${P[n-1].x},${H-m.b}L${P[0].x},${H-m.b}Z"/><path class="ln" pathLength="1" d="${d}"/>${dots}</svg><div class="tip" role="tooltip"></div>${s.source?`<p class="src"><b>${esc(s.metric||"")}</b><br>출처: ${esc(s.source)}<br>${esc(s.note||"")}</p>`:""}`;
   const tip=$('.tip',box),svg=$('svg',box);
   const show=c=>{const q=P[+c.dataset.i],r=svg.getBoundingClientRect(),b=box.getBoundingClientRect(),k=r.width/W;
     tip.textContent=`${q.p.label}: ${q.p.value}${u}`;tip.style.left=(r.left-b.left+q.x*k)+'px';tip.style.top=(r.top-b.top+q.y*k)+'px';tip.classList.add('on')};
@@ -114,7 +114,7 @@ function plot(qs){
       ci=`<circle class="cir" pathLength="1" cx="${cx}" cy="${cy}" r="76" transform="rotate(-90 ${cx} ${cy})"/>`;
     }else{
       o+=`<text class="qt" x="${x0+12}" y="${y0+22}">${esc(q.title)}</text><text class="qs" x="${x0+12}" y="${y0+40}">${esc(q.tag)}</text>`;
-      for(let i=0;i<20;i++)o+=`<circle cx="${(x0+20+R()*(x1-x0-40)).toFixed(1)}" cy="${(y0+62+R()*(y1-y0-82)).toFixed(1)}" r="${(2+R()*3.5).toFixed(1)}" fill="${i%3?'#A1A1AA':'#7DD3FC'}" opacity=".55"/>`;
+      for(let i=0;i<20;i++)o+=`<circle cx="${(x0+20+R()*(x1-x0-40)).toFixed(1)}" cy="${(y0+62+R()*(y1-y0-82)).toFixed(1)}" r="${(2+R()*3.5).toFixed(1)}" fill="${i%3?'#A1A1AA':'#6EA8FF'}" opacity=".55"/>`;
     }
     o+='</g></g>';
   }
@@ -128,9 +128,9 @@ function why(list){
 }
 
 /* ---------- PROJECTS ---------- */
-const AC=['#A78BFA','#7DD3FC','#C4B5FD','#67E8F9','#93C5FD','#D8B4FE','#A5F3FC'];
+const AC=['#A78BFA','#6EA8FF','#C4B5FD','#67E8F9','#93C5FD','#D8B4FE','#A5F3FC'];
 function prev(i){
-  const a=[AC[i%AC.length],'#7DD3FC'],s=i*37;let r='';
+  const a=[AC[i%AC.length],'#6EA8FF'],s=i*37;let r='';
   for(let j=0;j<5;j++){const x=20+((s*(j+3))%240),y=14+((s*(j+5))%90),w=20+((s+j*23)%60);
     r+=j%2?`<circle cx="${x}" cy="${y}" r="${w/3}" fill="none" stroke="${a[j%2]}" stroke-width="2" opacity=".7"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${w/2}" rx="4" fill="${a[(j+i)%2]}" opacity=".35"/>`}
   return`<svg viewBox="0 0 300 130" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${r}</svg>`;
@@ -159,6 +159,16 @@ function ieum(d,members,projs){
   $('#ieumProj').innerHTML=ip.length?ip.map(p=>`<button data-id="${esc(p.id)}">${esc(p.name)}</button>`).join(''):'<span style="color:var(--t2)">준비 중</span>';
 }
 
+function venn(ms){
+  const box=$('#venn');if(!box)return;const nm=i=>esc(arr(ms)[i]?.name||['MARST','NEX','DUO'][i]);
+  box.innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="MARST, NEX, DUO의 공동창업 관계도"><defs><radialGradient id="vA"><stop offset="0" stop-color="#6EA8FF" stop-opacity=".3"/><stop offset="1" stop-color="#6EA8FF" stop-opacity=".05"/></radialGradient><radialGradient id="vB"><stop offset="0" stop-color="#A78BFA" stop-opacity=".34"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".06"/></radialGradient></defs>
+  <circle data-t=".1" cx="270" cy="200" r="150" fill="url(#vA)"/><circle data-t=".1" cx="450" cy="200" r="150" fill="url(#vB)"/>
+  <circle class="vc" pathLength="1" cx="270" cy="200" r="150" stroke="#6EA8FF"/><circle class="vc" pathLength="1" cx="450" cy="200" r="150" stroke="#A78BFA"/>
+  <g data-t=".35"><text class="vt" x="200" y="30" text-anchor="middle">DuoMarst</text><text class="vs" x="200" y="50" text-anchor="middle">COMPANY</text><text class="vt" x="520" y="30" text-anchor="middle">IEUM</text><text class="vs" x="520" y="50" text-anchor="middle">COMPANY</text></g>
+  <g data-t=".5"><text class="vn" x="200" y="205" text-anchor="middle">${nm(2)}</text><text class="vs" x="200" y="226" text-anchor="middle">공동창업자</text></g>
+  <g data-t=".7"><text class="vn" x="520" y="205" text-anchor="middle">${nm(1)}</text><text class="vs" x="520" y="226" text-anchor="middle">공동창업자</text></g>
+  <g data-t=".85"><text class="vn vm" x="360" y="205" text-anchor="middle">${nm(0)}</text><text class="vs" x="360" y="226" text-anchor="middle">공동창업자</text></g></svg>`;
+}
 /* ---------- CHRONOLOGY ---------- */
 function chrono(c){
   const ev=arr(c?.events),yr=e=>parseInt(String(e.date||'').match(/\d{4}/)?.[0])||0,cat=e=>[].concat(e.category||[]);
@@ -169,7 +179,7 @@ function chrono(c){
   const draw=()=>{
     $$('button',fl).forEach(b=>b.classList.toggle('on',String(st[b.dataset.k])===b.dataset.v));
     const list=[...ev].sort((a,b)=>yr(a)-yr(b)).filter(e=>(st.y==='all'||yr(e)==st.y)&&(st.c==='all'||cat(e).includes(st.c)));
-    tl.innerHTML=list.length?list.map(e=>`<li class="ev rv" data-y="${yr(e)||''}"><time>${esc(e.date)}</time><i class="dot"></i><div class="evc"><button aria-expanded="false" aria-controls="d-${esc(e.id)}"><span>${esc(e.title)}</span><i>+</i></button><div class="det" id="d-${esc(e.id)}" hidden>${esc(e.description||'상세 설명은 준비 중입니다.')}<small>${esc(cat(e).join(' / ').toUpperCase())}${arr(e.people).length?' · '+arr(e.people).map(esc).join(', '):''} · ${esc(e.status||'')}</small></div></div></li>`).join(''):'<li class="empty">해당하는 사건이 없습니다.</li>';
+    tl.innerHTML=list.length?list.map(e=>`<li class="ev rv" data-y="${yr(e)||''}" data-c="${esc(cat(e)[0]||'')}"><time>${esc(e.date)}</time><i class="dot"></i><div class="evc"><button aria-expanded="false" aria-controls="d-${esc(e.id)}"><span>${esc(e.title)}</span><i>+</i></button><div class="det" id="d-${esc(e.id)}" hidden>${esc(e.description||'상세 설명은 준비 중입니다.')}<small>${esc(cat(e).join(' / ').toUpperCase())}${arr(e.people).length?' · '+arr(e.people).map(esc).join(', '):''} · ${esc(e.status||'')}</small></div></div></li>`).join(''):'<li class="empty">해당하는 사건이 없습니다.</li>';
     observe(tl);onScroll();
   };
   fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[b.dataset.k]=b.dataset.v;draw()});
@@ -193,16 +203,18 @@ function onScroll(){
   tk=requestAnimationFrame(()=>{tk=0;
     const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
     $('#bar').style.transform=`scaleX(${h>0?Math.min(y/h,1):0})`;
-    $('#nav').classList.toggle('sc',y>40);$('#top').classList.toggle('show',y>700);
+    $('#nav').classList.toggle('sc',y>40);$('#top').classList.toggle('show',y>700);$('#top').style.setProperty('--sp',h>0?Math.min(y/h,1):0);
     let a='home',sid='hero';$$('[data-nav]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.4){a=s.dataset.nav;sid=s.id}});document.body.dataset.s=sid;
     $$('#menu a').forEach(l=>l.classList.toggle('on',l.dataset.k===a));
     let cy='—';$$('.ev').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.6&&e.dataset.y)cy=e.dataset.y});
     $('#curYear').textContent=cy;
     const vh=innerHeight,cl=v=>Math.max(0,Math.min(1,v));
-    const ch=$('#chart svg');if(ch){const r=ch.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));$('.ln',ch).style.strokeDashoffset=1-p;$$('.pt',ch).forEach((c,i,l)=>{c.style.opacity=p>(i+.5)/l.length*.95?1:0})}
+    const ch=$('#chart svg');if(ch){const r=ch.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));$('.ln',ch).style.strokeDashoffset=1-p;$('.ar',ch).style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;const kb=$('.kpi b');if(kb)kb.textContent=Math.round(kb.dataset.v*p);$$('.pt',ch).forEach((c,i,l)=>{c.style.opacity=p>(i+.5)/l.length*.95?1:0})}
+    if(!RM)$$('.mq div').forEach((e,i)=>{const f=(e.parentNode.getBoundingClientRect().top-vh/2)*.6;e.style.transform=`translateX(${i%2?-f-300:f-300}px)`});
     const pl=$('#plot svg');if(pl){const r=pl.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));
       $$('.ax2',pl).forEach(a=>{a.style.strokeDashoffset=1-cl(p/.2)});$$('[data-t]',pl).forEach(e=>{e.style.opacity=cl((p-e.dataset.t)/.12)});
       const c=$('.cir',pl);if(c){c.style.strokeDashoffset=1-cl((p-.72)/.28);c.style.fillOpacity=.12*cl((p-.95)/.05)}}
+    const vn=$('#venn svg');if(vn){const r=vn.getBoundingClientRect(),p=RM?1:cl((vh-(r.top+r.height/2))/(vh*.35));$$('.vc',vn).forEach((c,i)=>{c.style.strokeDashoffset=1-cl(p/.3-i*.2)});$$('[data-t]',vn).forEach(e=>{e.style.opacity=cl((p-e.dataset.t)/.12)})}
     const t=$('#tl');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--tp',cl((vh*.6-r.top)/r.height))}
     let best=null,bd=1e9;$$('.ev').forEach(e=>{const r=e.getBoundingClientRect(),dd=Math.abs(r.top+r.height/2-vh*.5);if(dd<bd){bd=dd;best=e}e.classList.remove('act')});if(best&&bd<vh*.4)best.classList.add('act');
     if(!RM&&innerWidth>860)$$('[data-px]').forEach(e=>{const r=e.getBoundingClientRect();e.style.translate=`0 ${(r.top+r.height/2-vh/2)*-.08}px`});
@@ -221,6 +233,15 @@ function ui(){
   addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&(e.target.classList?.contains('q')||e.target.classList?.contains('qg')))selQ(e.target)});
   if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.q,.mem');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
   if(matchMedia('(hover:hover)').matches){let gt=0;addEventListener('pointermove',e=>{if(gt)return;gt=requestAnimationFrame(()=>{gt=0;const r=document.documentElement.style;r.setProperty('--gx',e.clientX+'px');r.setProperty('--gy',e.clientY+'px')})},{passive:true})}
+  if(matchMedia('(hover:hover)').matches&&!RM){
+    const cu=$('#cur');let tx=-99,ty=-99,cx=-99,cy=-99;document.body.classList.add('hc');
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const T=e.target;if(!T.closest)return;
+      cu.classList.toggle('hot',!!T.closest('a,button,.card,.qg,.q,.mem'));
+      const mg=T.closest('.links a,.chips button,#top,.logo');if(mg){const r=mg.getBoundingClientRect();mg.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`}
+      const t=T.closest('.card.in,.mem.in');if(t){const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(800px) rotateX(${-py*8}deg) rotateY(${px*10}deg) translateY(-6px)`}},{passive:true});
+    document.addEventListener('pointerout',e=>{const t=e.target.closest?.('.links a,.chips button,#top,.logo,.card,.mem');if(t&&!t.contains(e.relatedTarget)){t.style.translate='';t.style.transform=''}});
+    (function f(){requestAnimationFrame(f);cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cu.style.transform=`translate(${cx}px,${cy}px)`})();
+  }
   $('#mClose').addEventListener('click',()=>modal.close());
   modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
   $('#top').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
@@ -228,16 +249,31 @@ function ui(){
   onScroll();
 }
 
+function stars(){
+  const cv=$('#fx');if(RM||!cv)return;const x=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),n=innerWidth<720?36:80;
+  let W,H,P=[],mx=-999,my=-999,last=scrollY;
+  const rs=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.9,vx:(Math.random()-.5)*.15*dpr,vy:(Math.random()-.5)*.15*dpr}))};
+  rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX*dpr;my=e.clientY*dpr},{passive:true});
+  (function f(){requestAnimationFrame(f);if(document.hidden)return;
+    const dy=scrollY-last;last=scrollY;x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy-dy*p.z*dpr*.35;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      const d=Math.hypot(p.x-mx,p.y-my),g=d<160*dpr?1-d/(160*dpr):0;
+      x.fillStyle=`rgba(${g?'110,168,255':'167,139,250'},${.25+p.z*.3+g*.5})`;x.beginPath();x.arc(p.x,p.y,(p.z*1.6+g*2)*dpr,0,6.283);x.fill()}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dd=Math.hypot(a.x-b.x,a.y-b.y);
+      if(dd<110*dpr){x.strokeStyle=`rgba(167,139,250,${.12*(1-dd/(110*dpr))})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  })();
+}
+function intro(){const e=$('#intro');if(!e)return;const go=()=>{e.classList.add('out');setTimeout(()=>e.remove(),1200)};RM?go():setTimeout(go,1900)}
 /* ---------- INIT ---------- */
 async function init(){
-  ui();hero();
+  ui();hero();stars();intro();
   DATA=window.MARST_DATA||{};
   if(!window.MARST_DATA){const e=$('#err');e.hidden=false;e.textContent='data.js를 불러오지 못했습니다. index.html과 같은 폴더에 있는지 확인하세요.'}
   const safe=f=>{try{f()}catch(e){console.warn('render skipped:',e.message)}};
   safe(()=>stats(DATA.statistics));safe(()=>landscape(DATA.landscape));safe(()=>why(DATA.why));
   safe(()=>projects(DATA.projects));safe(()=>ieum(DATA.ieum,DATA.members,DATA.projects));
-  safe(()=>chrono(DATA.chronology));safe(()=>contact(DATA.contact));
-  split();observe();onScroll();
+  safe(()=>chrono(DATA.chronology));safe(()=>venn(DATA.members));safe(()=>contact(DATA.contact));
+  $$('.sec').forEach(s=>{const m=$('.eye',s)?.textContent.match(/\d+/);if(m)s.dataset.n=m[0]});split();observe();onScroll();
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 init();
