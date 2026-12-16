@@ -12,6 +12,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-branch" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="3.5" r="1.6"/><circle cx="4" cy="12.5" r="1.6"/><circle cx="12" cy="5.5" r="1.6"/><path d="M4 5.1v5.8M12 7.1c0 3-8 1.8-8 3.9"/></symbol>
+<symbol id="i-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></symbol>
+<symbol id="i-caret" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
+<symbol id="i-code" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+</defs></svg>
 <a class="skip" href="#stats">본문으로 건너뛰기</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="intro" aria-hidden="true"><b>MARST</b><i></i></div>
@@ -36,7 +44,7 @@
     <div class="glow"></div>
     <div class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="htop"><b>MARST</b><span>INDEPENDENT DEVELOPER</span></div>
-    <div class="stage" aria-hidden="true"><i class="bh"></i><i class="gs"></i>
+    <div class="stage" aria-hidden="true"><i class="bh"></i><i class="orb"></i><i class="orb o2"></i><i class="gs"></i>
       <div class="obj" id="obj">
         <svg class="bulb" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bgl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFD43B"/></radialGradient></defs><path d="M32 6C21 6 13 14 13 24c0 7 4 11 8 16 2 3 3 5 3 8h16c0-3 1-5 3-8 4-5 8-9 8-16C51 14 43 6 32 6z" fill="url(#bgl)"/><path d="M24 52h16M26 57h12" stroke="#c9ccd8" stroke-width="3.5" stroke-linecap="round"/><path d="M27 40l5-11 5 11" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="app"><b>M</b><img src="assets/icon.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
@@ -44,7 +52,7 @@
           <div class="tb"><span class="dots"><i></i><i></i><i></i></span><em>script.js — marst — Visual Studio Code</em></div>
           <div class="bd">
             <div class="ab"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/></svg><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7" transform="rotate(8 16 16)"/></svg></div>
-            <div class="sb"><p>EXPLORER</p><b>▾ MARST</b><span>index.html</span><span>style.css</span><span class="a">script.js</span><span>data.js</span></div>
+            <div class="sb"><p>EXPLORER</p><b><svg class="ic"><use href="#i-caret"/></svg> MARST</b><span>index.html</span><span>style.css</span><span class="a">script.js</span><span>data.js</span></div>
             <div class="mn"><div class="tabs"><span>index.html</span><span class="a">script.js</span></div>
               <div class="code">
                 <div class="cl"><s>1</s><c>// Ideas don't stay ideas.</c></div>
@@ -58,27 +66,27 @@
                 <div class="cl"><s>9</s><f>build</f>(<n>idea</n>); <c>// reality</c></div>
                 <div class="cl tr f"><n>TERMINAL</n></div>
                 <div class="cl tr">$ node build.js</div>
-                <div class="cl tr last"><g>✔ tested</g> · <g>✔ shipped</g> → reality</div>
+                <div class="cl tr last"><g><svg class="ic"><use href="#i-check"/></svg> tested</g> · <g><svg class="ic"><use href="#i-check"/></svg> shipped</g> → reality</div>
               </div></div>
           </div>
-          <div class="sbar"><span>⎇ main</span><span>Ln 9, Col 24</span><span>Spaces: 2</span><span>JavaScript</span></div>
+          <div class="sbar"><span><svg class="ic"><use href="#i-branch"/></svg> main</span><span>Ln 9, Col 24</span><span>Spaces: 2</span><span>JavaScript</span></div>
         </div>
         <div class="repo ui">
           <div class="gh"><i class="lg"></i><span class="rn">Marst-com / <u>website</u></span><em>Public</em><span class="sr2">Type / to search</span></div>
-          <div class="nv"><span class="a">&lt;&gt; Code</span><span>Issues</span><span>Pull requests</span><span>Actions</span><span>Insights</span></div>
-          <div class="rb"><button>⎇ main ▾</button><span>⎇ 3 Branches</span><span>0 Tags</span><button class="gr">&lt;&gt; Code ▾</button></div>
+          <div class="nv"><span class="a"><svg class="ic"><use href="#i-code"/></svg> Code</span><span>Issues</span><span>Pull requests</span><span>Actions</span><span>Insights</span></div>
+          <div class="rb"><button><svg class="ic"><use href="#i-branch"/></svg> main <svg class="ic"><use href="#i-caret"/></svg></button><span><svg class="ic"><use href="#i-branch"/></svg> 3 Branches</span><span>0 Tags</span><button class="gr"><svg class="ic"><use href="#i-code"/></svg> Code <svg class="ic"><use href="#i-caret"/></svg></button></div>
           <div class="ft">
             <div class="fr"><b>Marst-com</b><span>Add hero scroll story</span><em>Latest commit</em></div>
-            <div class="fr"><b>▢ index.html</b><span>Add hero scroll story</span><em>2 days ago</em></div>
-            <div class="fr"><b>▢ style.css</b><span>Add ambient lights</span><em>2 days ago</em></div>
-            <div class="fr"><b>▢ script.js</b><span>Add water splash</span><em>2 days ago</em></div>
-            <div class="fr"><b>▢ data.js</b><span>Update projects</span><em>3 days ago</em></div>
-            <div class="fr"><b>▢ README.md</b><span>Initial commit</span><em>last week</em></div>
+            <div class="fr"><b><svg class="ic"><use href="#i-file"/></svg> index.html</b><span>Add hero scroll story</span><em>2 days ago</em></div>
+            <div class="fr"><b><svg class="ic"><use href="#i-file"/></svg> style.css</b><span>Add ambient lights</span><em>2 days ago</em></div>
+            <div class="fr"><b><svg class="ic"><use href="#i-file"/></svg> script.js</b><span>Add water splash</span><em>2 days ago</em></div>
+            <div class="fr"><b><svg class="ic"><use href="#i-file"/></svg> data.js</b><span>Update projects</span><em>3 days ago</em></div>
+            <div class="fr"><b><svg class="ic"><use href="#i-file"/></svg> README.md</b><span>Initial commit</span><em>last week</em></div>
           </div>
         </div>
-        <div class="dash ui"><div class="ds"><i class="on"></i><i></i><i></i><i></i></div><div class="dm"><div class="dh"><span>Overview</span><em>● Live</em></div><div class="kp"><b><small>USERS</small>1,284</b><b><small>UPTIME</small>99.9%</b><b><small>BUILDS</small>342</b></div><div class="chb"><u style="--h:30%"></u><u style="--h:48%"></u><u style="--h:40%"></u><u style="--h:62%"></u><u style="--h:55%"></u><u style="--h:72%"></u><u style="--h:50%"></u><u style="--h:80%"></u><u style="--h:66%"></u><u style="--h:88%"></u><u style="--h:74%"></u><u style="--h:92%"></u><u style="--h:84%"></u><u style="--h:100%"></u></div></div></div>
+        <div class="dash ui"><div class="ds"><i class="on"></i><i></i><i></i><i></i></div><div class="dm"><div class="dh"><span>Overview</span><em><i class="ld"></i>Live</em></div><div class="kp"><b><small>USERS</small>1,284</b><b><small>UPTIME</small>99.9%</b><b><small>BUILDS</small>342</b></div><div class="chb"><u style="--h:30%"></u><u style="--h:48%"></u><u style="--h:40%"></u><u style="--h:62%"></u><u style="--h:55%"></u><u style="--h:72%"></u><u style="--h:50%"></u><u style="--h:80%"></u><u style="--h:66%"></u><u style="--h:88%"></u><u style="--h:74%"></u><u style="--h:92%"></u><u style="--h:84%"></u><u style="--h:100%"></u></div></div></div>
       </div>
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feGaussianBlur in="g" stdDeviation="3" result="s"/><feSpecularLighting in="s" surfaceScale="6" specularConstant="1.1" specularExponent="26" lighting-color="#fff" result="sp"><fePointLight x="300" y="-200" z="320"/></feSpecularLighting><feComposite in="sp" in2="g" operator="in" result="spc"/><feComposite in="g" in2="spc" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter></svg>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="goo2"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feGaussianBlur in="g" stdDeviation="3" result="s"/><feSpecularLighting in="s" surfaceScale="6" specularConstant="1.1" specularExponent="26" lighting-color="#fff" result="sp"><fePointLight x="300" y="-200" z="320"/></feSpecularLighting><feComposite in="sp" in2="g" operator="in" result="spc"/><feComposite in="g" in2="spc" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter></svg>
       <div class="goo"><i class="pd"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i><i class="dr"></i></div>
       <div id="hlogo"><img class="hmark" src="assets/icon.png" alt="" onerror="this.remove()"><h2>MARST.</h2><p>IDEAS DON'T STAY IDEAS.<br>THEY BECOME REALITY.</p></div>
     </div>
@@ -86,7 +94,7 @@
       <p class="c">EVERYTHING STARTS WITH AN IDEA.</p><p class="c">IDEAS BECOME CODE.</p><p class="c">CODE BECOMES A PROJECT.</p><p class="c">PROJECTS BECOME PRODUCTS.</p>
     </div>
     <h1 class="sr">MARST — Ideas don't stay ideas. They become reality.</h1>
-    <div class="hbot"><span>Ideas don't stay ideas.</span><span class="hint">SCROLL ↓</span></div>
+    <div class="hbot"><span>Ideas don't stay ideas.</span><a href="#stats" class="skipi" data-go>SKIP INTRO ↓</a><span class="hint">SCROLL ↓</span></div>
   </div>
 </section>
 
@@ -122,6 +130,7 @@
   <p class="eye">05 — PROJECTS</p>
   <h2 class="h rv">SELECTED PROJECTS</h2>
   <p class="sub rv">아이디어에서 시작해 실제 결과물로 이어진 프로젝트들입니다.</p>
+  <div class="chips pf" id="pf"></div>
   <div class="grid" id="projList"></div>
 </section>
 
@@ -158,7 +167,7 @@
 </footer>
 
 <button id="top" aria-label="맨 위로 이동">↑</button>
-<dialog id="modal" aria-labelledby="mTitle"><div id="mBody"></div><button class="x" id="mClose" aria-label="닫기">✕</button></dialog>
+<dialog id="modal" aria-labelledby="mTitle"><div id="mBody"></div><button class="x" id="mClose" aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
